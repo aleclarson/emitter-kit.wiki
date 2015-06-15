@@ -17,11 +17,15 @@ didLogin.once { user in
 didLogin.emit(user)
 ```
 
-If necessary, you can associate an `Event` with a specific `AnyObject`. This is called a **target**.
+&nbsp;
 
-This is useful for classes you can't add properties to (eg: `UIView`).
+-
 
-When calling `emit` with a target, you must also call `on` or `once` with the same target in order to receive the emitted data.
+#### Targets
+
+A **target** allows you to associate a specific `AnyObject` with an `emit` call. This is useful when emitting events associated with classes you can't add properties to (like `UIView`).
+
+When calling `emit` with a target, you must also call `on` or `once` with the same target in order to receive the emitted event.
 
 ```Swift
 let myView = UIView()
