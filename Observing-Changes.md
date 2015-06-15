@@ -15,7 +15,7 @@ listeners += myView.on(myProperty) {
 }
 ```
 
-[Check out the `Change` class](https://github.com/aleclarson/emitter-kit/blob/master/src/ChangeListener.swift#L36-L56) to see what wonders it contains. It even implements the `Printable` protocol for easy debugging!
+[Check out the `Change` class](https://github.com/aleclarson/emitter-kit/blob/master/src/ChangeListener.swift#L36-L56) to see what wonders it contains. It even implements the `CustomStringConvertible` protocol for easier debugging!
 
 &nbsp;
 
