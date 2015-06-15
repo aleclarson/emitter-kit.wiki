@@ -1,9 +1,11 @@
 
 ### **Event**
 
-An `Event` emits data. Its generic parameter specifies what type of data it emits! This is awesome.
+An `Event` is a type-safe data emitter. It subclasses the internal `Emitter` class.
 
-All listeners are removed when an `Event` is deallocated.
+When constructing an `Event`, you must provide a generic parameter (eg: `Event<String>`). This determines which data type can be emitted.
+
+All listeners are automatically removed when an `Event` deallocates.
 
 ```Swift
 let didLogin = Event<User>()
@@ -15,26 +17,11 @@ didLogin.once { user in
 didLogin.emit(user)
 ```
 
-`Event` is a subclass of `Emitter`.
+If necessary, you can associate an `Event` with a specific `AnyObject`. This is called a **target**.
 
-I tend to use `Event`s as properties of my Swift classes, when it makes sense.
+This is useful for classes you can't add properties to (eg: `UIView`).
 
-```Swift
-class MyScrollView : UIScrollView, UIScrollViewDelegate {
-  let didScroll = Event<CGPoint>()
-
-  override init () {
-    super.init()
-    delegate = self
-  }
-
-  func scrollViewDidScroll (scrollView: UIScrollView) {
-    didScroll.emit(scrollView.contentOffset)
-  }
-}
-```
-
-Otherwise, I can use a **target** to associate an `Event` with a specific `AnyObject`. This is useful for classes I cannot add properties to, like `UIView` for example.
+When calling `emit` with a target, you must also call `on` or `once` with the same target in order to receive the emitted data.
 
 ```Swift
 let myView = UIView()
