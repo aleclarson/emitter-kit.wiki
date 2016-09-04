@@ -1,6 +1,3 @@
-
-### **Notification**
-
 **NOTE:** This API is only valid for Swift 2 and under.
 
 `Notification` wraps around `NSNotification` to provide backwards-compatibility with Apple's frameworks (e.g. `UIKeyboardWillShowNotification`) and third party frameworks.
